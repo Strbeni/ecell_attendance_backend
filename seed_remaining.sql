@@ -1,0 +1,51 @@
+-- Insert remaining seed data with valid UUIDs
+
+-- Startup Leaders
+INSERT INTO users (id, name, roll_number, email, role) VALUES
+  ('a1000000-0000-0000-0000-000000000001', 'Ishaan Kumar', 'A2024020', 'ishaan@ecell.org', 'startup_leader'),
+  ('a1000000-0000-0000-0000-000000000002', 'Meera Patel',  'A2024021', 'meera@ecell.org',  'startup_leader')
+ON CONFLICT (id) DO NOTHING;
+
+-- Startup Members
+INSERT INTO users (id, name, roll_number, email, role) VALUES
+  ('a2000000-0000-0000-0000-000000000001', 'Rahul Sharma',  'A2024030', 'rahul@ecell.org',   'startup_member'),
+  ('a2000000-0000-0000-0000-000000000002', 'Sneha Iyer',    'A2024031', 'sneha@ecell.org',   'startup_member'),
+  ('a2000000-0000-0000-0000-000000000003', 'Aditya Chopra', 'A2024032', 'aditya@ecell.org',  'startup_member'),
+  ('a2000000-0000-0000-0000-000000000004', 'Kavya Reddy',   'A2024033', 'kavya@ecell.org',   'startup_member')
+ON CONFLICT (id) DO NOTHING;
+
+-- Committees
+INSERT INTO committees (id, name, description, head_id) VALUES
+  ('c0000000-0000-0000-0000-000000000001', 'Technical Committee',  'App development and tech infrastructure', 'c1000000-0000-0000-0000-000000000001'),
+  ('c0000000-0000-0000-0000-000000000002', 'Events Committee',     'All E-Cell events and workshops',         'c1000000-0000-0000-0000-000000000002'),
+  ('c0000000-0000-0000-0000-000000000003', 'Marketing Committee',  'Brand management and outreach',           'c1000000-0000-0000-0000-000000000003')
+ON CONFLICT (id) DO NOTHING;
+
+-- Committee Members
+INSERT INTO committee_members (committee_id, user_id) VALUES
+  ('c0000000-0000-0000-0000-000000000001', 'c1000000-0000-0000-0000-000000000001'),
+  ('c0000000-0000-0000-0000-000000000001', 'c2000000-0000-0000-0000-000000000001'),
+  ('c0000000-0000-0000-0000-000000000001', 'c2000000-0000-0000-0000-000000000002'),
+  ('c0000000-0000-0000-0000-000000000002', 'c1000000-0000-0000-0000-000000000002'),
+  ('c0000000-0000-0000-0000-000000000002', 'c2000000-0000-0000-0000-000000000003'),
+  ('c0000000-0000-0000-0000-000000000002', 'c2000000-0000-0000-0000-000000000004'),
+  ('c0000000-0000-0000-0000-000000000003', 'c1000000-0000-0000-0000-000000000003'),
+  ('c0000000-0000-0000-0000-000000000003', 'c2000000-0000-0000-0000-000000000005'),
+  ('c0000000-0000-0000-0000-000000000003', 'c2000000-0000-0000-0000-000000000006')
+ON CONFLICT (committee_id, user_id) DO NOTHING;
+
+-- Startups
+INSERT INTO startups (id, name, description, leader_id, selected_timeslot) VALUES
+  ('ab000000-0000-0000-0000-000000000001', 'EcoTrack', 'Sustainability tracking platform', 'a1000000-0000-0000-0000-000000000001', 'slot_1'),
+  ('ab000000-0000-0000-0000-000000000002', 'FinPulse', 'Student fintech micro-lending app', 'a1000000-0000-0000-0000-000000000002', NULL)
+ON CONFLICT (id) DO NOTHING;
+
+-- Startup Members
+INSERT INTO startup_members (startup_id, user_id) VALUES
+  ('ab000000-0000-0000-0000-000000000001', 'a1000000-0000-0000-0000-000000000001'),
+  ('ab000000-0000-0000-0000-000000000001', 'a2000000-0000-0000-0000-000000000001'),
+  ('ab000000-0000-0000-0000-000000000001', 'a2000000-0000-0000-0000-000000000002'),
+  ('ab000000-0000-0000-0000-000000000002', 'a1000000-0000-0000-0000-000000000002'),
+  ('ab000000-0000-0000-0000-000000000002', 'a2000000-0000-0000-0000-000000000003'),
+  ('ab000000-0000-0000-0000-000000000002', 'a2000000-0000-0000-0000-000000000004')
+ON CONFLICT (startup_id, user_id) DO NOTHING;
